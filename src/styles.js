@@ -87,7 +87,7 @@ export const createStyles = (scale = 1) => {
     // Buttons
     actionArea: { 
       padding: sz(BASE.padBase), 
-      paddingBottom: `calc(${sz(BASE.padBase)} + env(safe-area-inset-bottom, 0px))`,
+      paddingBottom: `calc(${sz(BASE.padBase + 24)} + env(safe-area-inset-bottom, 0px))`,
       display: 'flex', 
       flexDirection: 'column', 
       gap: sz(14), 
@@ -107,7 +107,7 @@ export const createStyles = (scale = 1) => {
     timerSep: { fontSize: sz(BASE.textTimerSep), fontWeight: '200', opacity: 0.4, margin: '0 2px' },
     timerControls: { 
       padding: sz(BASE.padBase), 
-      paddingBottom: `calc(${sz(BASE.padBase)} + env(safe-area-inset-bottom, 0px))`,
+      paddingBottom: `calc(${sz(BASE.padBase + 24)} + env(safe-area-inset-bottom, 0px))`,
       display: 'flex', 
       gap: sz(14) 
     },
@@ -147,7 +147,7 @@ export const createStyles = (scale = 1) => {
     langBtnActive: { backgroundColor: '#000', color: '#fff', borderColor: '#000' },
     
     accessSelector: { display: 'flex', gap: sz(10), marginTop: sz(14) },
-    accessBtn: { padding: `${sz(14)} ${sz(16)}`, border: '1px solid rgba(128,128,128,0.25)', backgroundColor: 'transparent', fontSize: sz(BASE.textSm), cursor: 'pointer', borderRadius: '2px', color: 'inherit', flex: 1, textAlign: 'center' },
+    accessBtn: { padding: `${sz(14)} ${sz(16)}`, border: '1px solid rgba(128,128,128,0.25)', backgroundColor: 'transparent', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px', color: 'inherit', flex: 1, textAlign: 'center' },
     accessBtnActive: { backgroundColor: '#000', color: '#fff', borderColor: '#000' },
     
     // Ritual steps
