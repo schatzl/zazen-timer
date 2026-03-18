@@ -353,8 +353,8 @@ const App = () => {
           <div style={s.infoTitle}>{t.installation}</div>
           {isInstalled ? (
             <>
-              <div style={{ ...s.infoText, marginBottom: '8px' }}>✓ {t.appInstalled}</div>
-              <div style={{ ...s.infoText, fontSize: `${Math.round(13 * textScale)}px`, opacity: 0.5 }}>{t.uninstallHint}</div>
+              <div style={s.infoText}>✓ {t.appInstalled}</div>
+              <div style={{ ...s.infoText, marginTop: '8px' }}>{t.uninstallHint}</div>
             </>
           ) : installPrompt ? (
             <button style={s.navItem} onClick={handleInstall}>
@@ -362,7 +362,7 @@ const App = () => {
               <span style={{ opacity: 0.3 }}>→</span>
             </button>
           ) : (
-            <div style={{ ...s.infoText, fontSize: `${Math.round(13 * textScale)}px`, opacity: 0.5 }}>
+            <div style={s.infoText}>
               {lang === 'de' 
                 ? 'Nutze das Browser-Menü zum Installieren' 
                 : 'Use browser menu to install'}
