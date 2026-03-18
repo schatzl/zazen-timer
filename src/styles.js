@@ -101,6 +101,7 @@ export const createStyles = (scale = 1) => {
     inputLabel: { display: 'block', fontSize: sz(BASE.textXs), letterSpacing: '0.08em', opacity: 0.5, marginBottom: sz(14) },
     textInput: { width: '100%', padding: `${sz(14)} 0`, fontSize: sz(BASE.textLg), border: 'none', borderBottom: '1px solid rgba(128,128,128,0.25)', outline: 'none', backgroundColor: 'transparent', boxSizing: 'border-box', color: 'inherit' },
     inputRow: { display: 'flex', gap: sz(24), marginBottom: sz(18) },
+    inputRowVertical: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: sz(16), paddingBottom: sz(16), borderBottom: '1px solid rgba(128,128,128,0.1)' },
     inputHalf: { flex: 1 },
     inputLabelSm: { display: 'block', fontSize: sz(BASE.textXs), opacity: 0.5, marginBottom: sz(10) },
     stepper: { display: 'flex', alignItems: 'center', gap: sz(12) },

@@ -734,56 +734,50 @@ const App = () => {
           </div>
           
           <div style={s.section}>{t.times}</div>
-          <div style={s.inputRow}>
-            <div style={s.inputHalf}>
-              <label style={s.inputLabelSm}>{t.roundsLabel}</label>
-              <div style={s.stepper}>
-                <button style={s.stepBtn} onClick={() => dec('rounds', 1, 1)}>−</button>
-                <span style={s.stepVal}>{form.rounds}</span>
-                <button style={s.stepBtn} onClick={() => inc('rounds')}>+</button>
-              </div>
-            </div>
-            <div style={s.inputHalf}>
-              <label style={s.inputLabelSm}>{t.zazenMin}</label>
-              <div style={s.stepper}>
-                <button style={s.stepBtn} onClick={() => dec('zazenMin', 5, 5)}>−</button>
-                <span style={s.stepVal}>{form.zazenMin}</span>
-                <button style={s.stepBtn} onClick={() => inc('zazenMin', 5)}>+</button>
-              </div>
+          <div style={s.inputRowVertical}>
+            <label style={s.inputLabelSm}>{t.roundsLabel}</label>
+            <div style={s.stepper}>
+              <button style={s.stepBtn} onClick={() => dec('rounds', 1, 1)}>−</button>
+              <span style={s.stepVal}>{form.rounds}</span>
+              <button style={s.stepBtn} onClick={() => inc('rounds')}>+</button>
             </div>
           </div>
-          <div style={s.inputRow}>
-            <div style={s.inputHalf}>
-              <label style={s.inputLabelSm}>{t.kinhinMin}</label>
-              <div style={s.stepper}>
-                <button style={s.stepBtn} onClick={() => dec('kinhinMin', 1, 0)}>−</button>
-                <span style={s.stepVal}>{form.kinhinMin}</span>
-                <button style={s.stepBtn} onClick={() => inc('kinhinMin')}>+</button>
-              </div>
+          <div style={s.inputRowVertical}>
+            <label style={s.inputLabelSm}>{t.zazenMin}</label>
+            <div style={s.stepper}>
+              <button style={s.stepBtn} onClick={() => dec('zazenMin', 5, 5)}>−</button>
+              <span style={s.stepVal}>{form.zazenMin}</span>
+              <button style={s.stepBtn} onClick={() => inc('zazenMin', 5)}>+</button>
+            </div>
+          </div>
+          <div style={s.inputRowVertical}>
+            <label style={s.inputLabelSm}>{t.kinhinMin}</label>
+            <div style={s.stepper}>
+              <button style={s.stepBtn} onClick={() => dec('kinhinMin', 1, 0)}>−</button>
+              <span style={s.stepVal}>{form.kinhinMin}</span>
+              <button style={s.stepBtn} onClick={() => inc('kinhinMin')}>+</button>
             </div>
           </div>
           
           <div style={{ ...s.section, marginTop: '24px' }}>{t.pauses}</div>
-          <div style={s.inputRow}>
-            <div style={s.inputHalf}>
-              <label style={s.inputLabelSm}>{t.prepSec}</label>
+          <div style={s.inputRowVertical}>
+            <label style={s.inputLabelSm}>{t.prepSec}</label>
+            <div style={s.stepper}>
+              <button style={s.stepBtn} onClick={() => dec('prepareSeconds', 5, 5)}>−</button>
+              <span style={s.stepVal}>{form.prepareSeconds}</span>
+              <button style={s.stepBtn} onClick={() => inc('prepareSeconds', 5)}>+</button>
+            </div>
+          </div>
+          {form.rounds > 1 && (
+            <div style={s.inputRowVertical}>
+              <label style={s.inputLabelSm}>{t.returnSec}</label>
               <div style={s.stepper}>
-                <button style={s.stepBtn} onClick={() => dec('prepareSeconds', 5, 5)}>−</button>
-                <span style={s.stepVal}>{form.prepareSeconds}</span>
-                <button style={s.stepBtn} onClick={() => inc('prepareSeconds', 5)}>+</button>
+                <button style={s.stepBtn} onClick={() => dec('returnSeconds', 5, 5)}>−</button>
+                <span style={s.stepVal}>{form.returnSeconds}</span>
+                <button style={s.stepBtn} onClick={() => inc('returnSeconds', 5)}>+</button>
               </div>
             </div>
-            {form.rounds > 1 && (
-              <div style={s.inputHalf}>
-                <label style={s.inputLabelSm}>{t.returnSec}</label>
-                <div style={s.stepper}>
-                  <button style={s.stepBtn} onClick={() => dec('returnSeconds', 5, 5)}>−</button>
-                  <span style={s.stepVal}>{form.returnSeconds}</span>
-                  <button style={s.stepBtn} onClick={() => inc('returnSeconds', 5)}>+</button>
-                </div>
-              </div>
-            )}
-          </div>
+          )}
           
           <div style={{ ...s.section, marginTop: '24px' }}>{t.sounds}</div>
           <div style={{ marginBottom: '12px' }}>
