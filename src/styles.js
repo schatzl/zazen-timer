@@ -58,7 +58,13 @@ export const createStyles = (scale = 1) => {
     infoBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: sz(12), opacity: 0.5, color: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: sz(56), minHeight: sz(56) },
     
     // Content
-    content: { flex: 1, padding: `${sz(8)} ${sz(BASE.padBase)} ${sz(BASE.padBase)}`, overflowY: 'auto', WebkitOverflowScrolling: 'touch' },
+    content: { 
+      flex: 1, 
+      padding: `${sz(8)} ${sz(BASE.padBase)} ${sz(BASE.padBase)}`, 
+      paddingBottom: `calc(${sz(BASE.padBase)} + env(safe-area-inset-bottom, 0px))`,
+      overflowY: 'auto', 
+      WebkitOverflowScrolling: 'touch' 
+    },
     section: { fontSize: sz(BASE.textXs), letterSpacing: '0.08em', color: 'rgba(128,128,128,0.9)', marginBottom: sz(14), marginTop: sz(20) },
     
     // Config list
@@ -79,7 +85,14 @@ export const createStyles = (scale = 1) => {
     totalTime: { marginTop: sz(18), fontSize: sz(BASE.textSm), opacity: 0.4 },
     
     // Buttons
-    actionArea: { padding: sz(BASE.padBase), display: 'flex', flexDirection: 'column', gap: sz(14), flexShrink: 0 },
+    actionArea: { 
+      padding: sz(BASE.padBase), 
+      paddingBottom: `calc(${sz(BASE.padBase)} + env(safe-area-inset-bottom, 0px))`,
+      display: 'flex', 
+      flexDirection: 'column', 
+      gap: sz(14), 
+      flexShrink: 0 
+    },
     primaryBtn: { width: '100%', padding: sz(BASE.buttonPad), backgroundColor: '#000', color: '#fff', border: 'none', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px' },
     secondaryBtn: { width: '100%', padding: sz(16), backgroundColor: 'transparent', color: 'inherit', border: '1px solid rgba(128,128,128,0.25)', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px' },
     dangerBtn: { width: '100%', padding: sz(16), backgroundColor: 'transparent', color: '#c00', border: '1px solid rgba(200,0,0,0.25)', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px', marginTop: sz(BASE.padBase) },
@@ -92,7 +105,12 @@ export const createStyles = (scale = 1) => {
     timerDisplay: { display: 'flex', alignItems: 'baseline', zIndex: 1 },
     timerDigits: { fontSize: sz(BASE.textTimer), fontWeight: '200', fontVariantNumeric: 'tabular-nums' },
     timerSep: { fontSize: sz(BASE.textTimerSep), fontWeight: '200', opacity: 0.4, margin: '0 2px' },
-    timerControls: { padding: sz(BASE.padBase), display: 'flex', gap: sz(14) },
+    timerControls: { 
+      padding: sz(BASE.padBase), 
+      paddingBottom: `calc(${sz(BASE.padBase)} + env(safe-area-inset-bottom, 0px))`,
+      display: 'flex', 
+      gap: sz(14) 
+    },
     ctrlBtn: { flex: 1, padding: sz(18), backgroundColor: 'rgba(255,255,255,0.1)', color: '#fff', border: 'none', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px' },
     ctrlStop: { flex: 1, padding: sz(18), backgroundColor: 'transparent', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.15)', fontSize: sz(BASE.textBase), cursor: 'pointer', borderRadius: '2px' },
     
