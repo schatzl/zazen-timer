@@ -205,46 +205,56 @@ const App = () => {
   // VIEWS
   // =========================================================================
 
-  const HomeView = () => (
-    <div style={s.app}>
-      <header style={s.header}>
-        <div style={s.headerLeft}>
-          <Enso size={56} opacity={0.8} />
-          <h1 style={s.title}>{t.appTitle}</h1>
-        </div>
-        <button style={s.infoBtn} onClick={() => navigate('info')}>
-          <InfoIcon size={28} />
-        </button>
-      </header>
-      <div style={s.content}>
-        <div style={s.section}>{t.configurations}</div>
-        {configs.length === 0 ? (
-          <div style={s.empty}>
-            <p>{t.noConfigs}</p>
-            <p>{t.createFirst}</p>
-          </div>
-        ) : configs.map(c => (
-          <button 
-            key={c.id} 
-            style={s.configItem} 
-            onClick={() => { setSelectedConfigId(c.id); navigate('detail'); }}
-          >
-            <span style={s.configName}>{c.customName || generateConfigName(c)}</span>
-            <span style={s.configMeta}>
-              {c.rounds}× {c.zazenMin}′{c.kinhinMin > 0 && ` + ${c.kinhinMin}′ Kinhin`}
-            </span>
-          </button>
-        ))}
-        <button style={s.addBtn} onClick={createNewConfig}>
-          <span style={{ fontSize: '20px', fontWeight: '300' }}>+</span>
-          <span>{t.newConfig}</span>
-        </button>
-      </div>
+  // Wrapper for black sidebars on desktop
+  const AppWrapper = ({ children, dark = false }) => (
+    <div style={{ ...s.appWrapper, backgroundColor: dark ? '#000' : '#000' }}>
+      {children}
     </div>
   );
 
+  const HomeView = () => (
+    <AppWrapper>
+      <div style={s.app}>
+        <header style={s.header}>
+          <div style={s.headerLeft}>
+            <Enso size={56} opacity={0.8} />
+            <h1 style={s.title}>{t.appTitle}</h1>
+          </div>
+          <button style={s.infoBtn} onClick={() => navigate('info')}>
+            <InfoIcon size={28} />
+          </button>
+        </header>
+        <div style={s.content}>
+          <div style={s.section}>{t.configurations}</div>
+          {configs.length === 0 ? (
+            <div style={s.empty}>
+              <p>{t.noConfigs}</p>
+              <p>{t.createFirst}</p>
+            </div>
+          ) : configs.map(c => (
+            <button 
+              key={c.id} 
+              style={s.configItem} 
+              onClick={() => { setSelectedConfigId(c.id); navigate('detail'); }}
+            >
+              <span style={s.configName}>{c.customName || generateConfigName(c)}</span>
+              <span style={s.configMeta}>
+                {c.rounds}× {c.zazenMin}′{c.kinhinMin > 0 && ` + ${c.kinhinMin}′ Kinhin`}
+              </span>
+            </button>
+          ))}
+          <button style={s.addBtn} onClick={createNewConfig}>
+            <span style={{ fontSize: '20px', fontWeight: '300' }}>+</span>
+            <span>{t.newConfig}</span>
+          </button>
+        </div>
+      </div>
+    </AppWrapper>
+  );
+
   const InfoView = () => (
-    <div style={s.app}>
+    <AppWrapper>
+      <div style={s.app}>
       <header style={s.headerBack}>
         <button style={s.backBtn} onClick={goBack}>{t.back}</button>
         <div style={{ width: 90 }}></div>
@@ -386,7 +396,8 @@ const App = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </AppWrapper>
   );
 
   const SoundsView = () => {
@@ -419,13 +430,14 @@ const App = () => {
     const gongSounds = customSounds.filter(x => x.type === 'gong');
     
     return (
-      <div style={s.app}>
-        <header style={s.headerBack}>
-          <button style={s.backBtn} onClick={goBack}>{t.back}</button>
-          <span style={s.headerTitle}>{t.soundsTitle}</span>
-          <div style={{ width: 90 }}></div>
-        </header>
-        <div style={s.content}>
+      <AppWrapper>
+        <div style={s.app}>
+          <header style={s.headerBack}>
+            <button style={s.backBtn} onClick={goBack}>{t.back}</button>
+            <span style={s.headerTitle}>{t.soundsTitle}</span>
+            <div style={{ width: 90 }}></div>
+          </header>
+          <div style={s.content}>
           <div style={s.section}>{t.hanSection}</div>
           <div style={s.soundItem}>
             <span style={s.soundItemName}>{t.standard}</span>
@@ -487,7 +499,8 @@ const App = () => {
           />
           <div style={{ ...s.soundNote, marginTop: '32px' }}>{t.supportedFormats}</div>
         </div>
-      </div>
+        </div>
+      </AppWrapper>
     );
   };
 
@@ -498,7 +511,8 @@ const App = () => {
       Math.ceil((selectedConfig.prepareSeconds + (selectedConfig.rounds > 1 ? (selectedConfig.rounds - 1) * selectedConfig.returnSeconds : 0)) / 60);
     
     return (
-      <div style={s.app}>
+      <AppWrapper>
+        <div style={s.app}>
         <header style={s.headerBack}>
           <button style={s.backBtn} onClick={goBack}>{t.back}</button>
           <div style={{ width: 90 }}></div>
@@ -540,7 +554,8 @@ const App = () => {
             {t.edit}
           </button>
         </div>
-      </div>
+        </div>
+      </AppWrapper>
     );
   };
 
@@ -549,7 +564,8 @@ const App = () => {
     const hasK = selectedConfig.kinhinMin > 0;
     
     return (
-      <div style={s.app}>
+      <AppWrapper>
+        <div style={s.app}>
         <header style={s.headerBack}>
           <button style={s.backBtn} onClick={goBack}>{t.back}</button>
           <span style={s.headerTitle}>{t.sequence}</span>
@@ -624,7 +640,8 @@ const App = () => {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </AppWrapper>
     );
   };
 
@@ -644,7 +661,8 @@ const App = () => {
     };
     
     return (
-      <div style={s.app}>
+      <AppWrapper>
+        <div style={s.app}>
         <header style={s.headerBack}>
           <button style={s.backBtn} onClick={goBack}>{t.cancel}</button>
           <button style={s.saveBtn} onClick={() => saveConfigHandler(form)}>{t.save}</button>
@@ -750,7 +768,8 @@ const App = () => {
             </button>
           )}
         </div>
-      </div>
+        </div>
+      </AppWrapper>
     );
   };
 
@@ -764,7 +783,8 @@ const App = () => {
     };
     
     return (
-      <div style={s.app}>
+      <AppWrapper>
+        <div style={s.app}>
         <header style={s.headerBack}>
           <button style={s.backBtn} onClick={goBack}>{t.back}</button>
           <span style={s.headerTitle}>{typeName}</span>
@@ -805,7 +825,8 @@ const App = () => {
             </div>
           )}
         </div>
-      </div>
+        </div>
+      </AppWrapper>
     );
   };
 
@@ -814,44 +835,48 @@ const App = () => {
     
     if (timerState.phase === 'complete') {
       return (
-        <div style={{ ...s.app, ...s.appDark }}>
-          <div style={s.complete}>
-            <Enso size={120} opacity={0.3} color="#ffffff" />
-            <div style={s.completeText}>{t.sessionEnded}</div>
+        <AppWrapper>
+          <div style={{ ...s.app, ...s.appDark }}>
+            <div style={s.complete}>
+              <Enso size={120} opacity={0.3} color="#ffffff" />
+              <div style={s.completeText}>{t.sessionEnded}</div>
+            </div>
+            <div style={s.actionArea}>
+              <button 
+                style={{ ...s.primaryBtn, backgroundColor: '#fff', color: '#000' }} 
+                onClick={stopSession}
+              >
+                {t.backHome}
+              </button>
+            </div>
           </div>
-          <div style={s.actionArea}>
-            <button 
-              style={{ ...s.primaryBtn, backgroundColor: '#fff', color: '#000' }} 
-              onClick={stopSession}
-            >
-              {t.backHome}
-            </button>
-          </div>
-        </div>
+        </AppWrapper>
       );
     }
     
     return (
-      <div style={{ ...s.app, ...s.appDark }}>
-        <div style={s.timerPhase}>
-          <span style={s.phaseLabel}>{t.phaseLabels[timerState.phase]}</span>
-          <span style={s.roundInd}>{timerState.currentRound} / {timerState.totalRounds}</span>
-        </div>
-        <div style={s.timerCenter}>
-          <div style={{ position: 'absolute', pointerEvents: 'none' }}>
-            <Enso size={280} opacity={0.08} color="#ffffff" />
+      <AppWrapper>
+        <div style={{ ...s.app, ...s.appDark }}>
+          <div style={s.timerPhase}>
+            <span style={s.phaseLabel}>{t.phaseLabels[timerState.phase]}</span>
+            <span style={s.roundInd}>{timerState.currentRound} / {timerState.totalRounds}</span>
           </div>
-          <div style={s.timerDisplay}>
-            <span style={s.timerDigits}>{time.minutes}</span>
-            <span style={s.timerSep}>:</span>
-            <span style={s.timerDigits}>{time.seconds}</span>
+          <div style={s.timerCenter}>
+            <div style={{ position: 'absolute', pointerEvents: 'none' }}>
+              <Enso size={280} opacity={0.08} color="#ffffff" />
+            </div>
+            <div style={s.timerDisplay}>
+              <span style={s.timerDigits}>{time.minutes}</span>
+              <span style={s.timerSep}>:</span>
+              <span style={s.timerDigits}>{time.seconds}</span>
+            </div>
+          </div>
+          <div style={s.timerControls}>
+            <button style={s.ctrlBtn} onClick={skipPhase}>{t.skip}</button>
+            <button style={s.ctrlStop} onClick={stopSession}>{t.stop}</button>
           </div>
         </div>
-        <div style={s.timerControls}>
-          <button style={s.ctrlBtn} onClick={skipPhase}>{t.skip}</button>
-          <button style={s.ctrlStop} onClick={stopSession}>{t.stop}</button>
-        </div>
-      </div>
+      </AppWrapper>
     );
   };
 

@@ -24,11 +24,17 @@ export const createStyles = (scale = 1) => {
   const sz = (val) => `${Math.round(val * scale)}px`;
   
   return {
+    // Outer wrapper for black sidebars on desktop
+    appWrapper: {
+      minHeight: '100dvh',
+      backgroundColor: '#000',
+      display: 'flex',
+      justifyContent: 'center',
+    },
     app: { 
       width: '100%', 
       maxWidth: '430px', 
       minHeight: '100dvh', 
-      margin: '0 auto', 
       backgroundColor: '#fff', 
       color: '#000', 
       fontFamily: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif', 
