@@ -1,9 +1,9 @@
-# Zen Timer
+# Zazen Timer
 
 A minimal meditation timer for Zazen.  
 Ein minimalistischer Timer für Zazen.
 
-**[→ Open App / App öffnen](https://schatzl.github.io/zen-timer-pwa/)**
+**[→ Open App / App öffnen](https://schatzl.github.io/zazen-timer-pwa/)**
 
 ---
 
@@ -40,7 +40,7 @@ Ein minimalistischer Timer für Zazen.
 ### Desktop (Chrome / Edge / Brave)
 1. Open the app
 2. Click the install icon (⊕) in the address bar, or
-3. Menu → "Install Zen Timer"
+3. Menu → "Install Zazen Timer"
 
 ### Firefox (Desktop)
 Firefox does not support PWA installation natively. Use the app in the browser or install the [PWA for Firefox](https://addons.mozilla.org/firefox/addon/pwas-for-firefox/) extension.
@@ -60,7 +60,7 @@ Firefox does not support PWA installation natively. Use the app in the browser o
 ### Desktop (Chrome / Edge / Brave)
 1. App öffnen
 2. Installations-Icon (⊕) in der Adressleiste klicken, oder
-3. Menü → "Zen Timer installieren"
+3. Menü → "Zazen Timer installieren"
 
 ### Firefox (Desktop)
 Firefox unterstützt PWA-Installation nicht nativ. Die App kann im Browser genutzt oder mit der [PWA for Firefox](https://addons.mozilla.org/firefox/addon/pwas-for-firefox/) Erweiterung installiert werden.

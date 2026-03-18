@@ -5,7 +5,7 @@
   "author": "Markus Schatzl <code@schatzl.studio>",
   "license": "BSD-2-Clause",
   "type": "module",
-  "homepage": "https://schatzl.github.io/zen-timer-pwa",
+  "homepage": "https://schatzl.github.io/zazen-timer-pwa",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -8,12 +8,6 @@ export const PlayIcon = ({ size = 10 }) => (
 
 export const Enso = ({ size = 120, opacity = 1, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 200 200" style={{ opacity }}>
-    <defs>
-      <filter id="enso-brush" x="-20%" y="-20%" width="140%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
     <circle 
       cx="100" 
       cy="100" 
@@ -23,14 +17,13 @@ export const Enso = ({ size = 120, opacity = 1, color = 'currentColor' }) => (
       strokeWidth="18" 
       strokeLinecap="round" 
       strokeDasharray="380 60" 
-      strokeDashoffset="30" 
-      style={{ filter: 'url(#enso-brush)' }}
+      strokeDashoffset="30"
     />
   </svg>
 );
 
-export const InfoIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+export const InfoIcon = ({ size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 22 22" fill="none">
     <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="1.5"/>
     <path d="M11 10V16M11 7V7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
   </svg>

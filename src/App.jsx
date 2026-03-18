@@ -7,7 +7,7 @@ import { createStyles } from './styles';
 
 const APP_VERSION = '1.0.0';
 const BUILD_DATE = '2026.03';
-const GITHUB_URL = 'https://github.com/schatzl/zen-timer-pwa';
+const GITHUB_URL = 'https://github.com/schatzl/zazen-timer-pwa';
 
 const App = () => {
   const [lang, setLang] = useState(() => getDefaultLanguage());
@@ -209,11 +209,11 @@ const App = () => {
     <div style={s.app}>
       <header style={s.header}>
         <div style={s.headerLeft}>
-          <Enso size={44} opacity={0.7} />
+          <Enso size={56} opacity={0.8} />
           <h1 style={s.title}>{t.appTitle}</h1>
         </div>
         <button style={s.infoBtn} onClick={() => navigate('info')}>
-          <InfoIcon />
+          <InfoIcon size={28} />
         </button>
       </header>
       <div style={s.content}>

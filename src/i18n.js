@@ -1,7 +1,7 @@
 export const translations = {
   de: {
     // App
-    appTitle: 'ZAZEN',
+    appTitle: 'ZAZEN TIMER',
     
     // Home
     configurations: 'KONFIGURATIONEN',
@@ -110,7 +110,7 @@ export const translations = {
   
   en: {
     // App
-    appTitle: 'ZAZEN',
+    appTitle: 'ZAZEN TIMER',
     
     // Home
     configurations: 'CONFIGURATIONS',

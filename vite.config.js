@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/zen-timer-pwa/',
+  base: '/zazen-timer-pwa/',
   plugins: [
     react(),
     VitePWA({
@@ -17,8 +17,8 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/zen-timer-pwa/',
-        scope: '/zen-timer-pwa/',
+        start_url: '/zazen-timer-pwa/',
+        scope: '/zazen-timer-pwa/',
         icons: [
           {
             src: 'pwa-192x192.png',

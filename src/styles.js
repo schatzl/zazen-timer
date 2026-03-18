@@ -39,15 +39,15 @@ export const createStyles = (scale = 1) => {
     },
     appDark: { backgroundColor: '#000', color: '#fff' },
     
-    // Header
-    header: { padding: `60px ${sz(BASE.padBase)} ${sz(BASE.padBase)}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 },
-    headerLeft: { display: 'flex', alignItems: 'center', gap: sz(14) },
-    title: { fontSize: sz(15), fontWeight: '400', letterSpacing: '0.2em', margin: 0 },
+    // Header (Home)
+    header: { padding: `60px ${sz(BASE.padBase)} ${sz(BASE.padLg)}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 },
+    headerLeft: { display: 'flex', alignItems: 'center', gap: sz(16) },
+    title: { fontSize: sz(24), fontWeight: '300', letterSpacing: '0.08em', margin: 0 },
     headerBack: { padding: `60px ${sz(BASE.padBase)} ${sz(BASE.padSm)}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0, position: 'relative' },
     backBtn: { background: 'none', border: 'none', fontSize: sz(BASE.textBase), color: 'inherit', cursor: 'pointer', padding: `${sz(8)} 0`, minWidth: '90px', textAlign: 'left' },
     headerTitle: { fontSize: sz(BASE.textBase), fontWeight: '500', position: 'absolute', left: '50%', transform: 'translateX(-50%)' },
     saveBtn: { background: 'none', border: 'none', fontSize: sz(BASE.textBase), color: 'inherit', cursor: 'pointer', fontWeight: '500', padding: `${sz(8)} 0`, minWidth: '90px', textAlign: 'right' },
-    infoBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: sz(10), opacity: 0.5, color: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: sz(BASE.touchTarget), minHeight: sz(BASE.touchTarget) },
+    infoBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: sz(12), opacity: 0.5, color: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: sz(56), minHeight: sz(56) },
     
     // Content
     content: { flex: 1, padding: `${sz(8)} ${sz(BASE.padBase)} ${sz(BASE.padBase)}`, overflowY: 'auto', WebkitOverflowScrolling: 'touch' },
