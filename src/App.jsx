@@ -3,7 +3,7 @@ import { translations, getDefaultLanguage, setLanguage as saveLanguage } from '.
 import { createSoundSystem } from './sounds';
 import { loadConfigs, saveConfigs, loadCustomSounds, saveCustomSounds, DEFAULTS, generateConfigName } from './storage';
 import { PlayIcon, Enso, InfoIcon } from './components';
-import { styles as s } from './styles';
+import { createStyles } from './styles';
 
 const APP_VERSION = '1.0.0';
 const BUILD_DATE = '2026.03';
@@ -11,7 +11,12 @@ const GITHUB_URL = 'https://github.com/schatzl/zen-timer-pwa';
 
 const App = () => {
   const [lang, setLang] = useState(() => getDefaultLanguage());
+  const [textScale, setTextScale] = useState(() => {
+    const stored = localStorage.getItem('zazen-text-scale');
+    return stored ? parseFloat(stored) : 1;
+  });
   const t = translations[lang];
+  const s = createStyles(textScale);
   
   const [view, setView] = useState('home');
   const [viewHistory, setViewHistory] = useState(['home']);
@@ -34,6 +39,11 @@ const App = () => {
   const changeLang = (newLang) => {
     setLang(newLang);
     saveLanguage(newLang);
+  };
+  
+  const changeScale = (newScale) => {
+    setTextScale(newScale);
+    localStorage.setItem('zazen-text-scale', newScale.toString());
   };
   
   const selectedConfig = configs.find(c => c.id === selectedConfigId);
@@ -322,6 +332,30 @@ const App = () => {
               onClick={() => changeLang('en')}
             >
               {t.english}
+            </button>
+          </div>
+        </div>
+        
+        <div style={s.infoSection}>
+          <div style={s.infoTitle}>{t.accessibility}</div>
+          <div style={s.accessSelector}>
+            <button 
+              style={{ ...s.accessBtn, ...(textScale === 1 ? s.accessBtnActive : {}) }}
+              onClick={() => changeScale(1)}
+            >
+              {t.sizeNormal}
+            </button>
+            <button 
+              style={{ ...s.accessBtn, ...(textScale === 1.2 ? s.accessBtnActive : {}) }}
+              onClick={() => changeScale(1.2)}
+            >
+              {t.sizeLarge}
+            </button>
+            <button 
+              style={{ ...s.accessBtn, ...(textScale === 1.4 ? s.accessBtnActive : {}) }}
+              onClick={() => changeScale(1.4)}
+            >
+              {t.sizeXLarge}
             </button>
           </div>
         </div>

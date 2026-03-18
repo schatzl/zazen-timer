@@ -89,6 +89,12 @@ export const translations = {
     german: 'Deutsch',
     english: 'English',
     
+    // Accessibility
+    accessibility: 'DARSTELLUNG',
+    sizeNormal: 'Normal',
+    sizeLarge: 'Groß',
+    sizeXLarge: 'Sehr groß',
+    
     // Timer
     phaseLabels: {
       prepare: 'Vorbereitung',
@@ -191,6 +197,12 @@ export const translations = {
     language: 'LANGUAGE',
     german: 'Deutsch',
     english: 'English',
+    
+    // Accessibility
+    accessibility: 'DISPLAY SIZE',
+    sizeNormal: 'Normal',
+    sizeLarge: 'Large',
+    sizeXLarge: 'Extra large',
     
     // Timer
     phaseLabels: {
