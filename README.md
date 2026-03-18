@@ -1,81 +1,72 @@
-# Zazen Timer
+# Zen Timer
 
-A simple meditation timer for Zazen practice with support for multiple rounds and Kinhin (walking meditation).
+A minimal meditation timer for Zazen.  
+Ein minimalistischer Timer für Zazen.
+
+**[→ Open App / App öffnen](https://schatzl.github.io/zen-timer-pwa/)**
+
+---
 
 ## Features
 
-- Configurable Zazen and Kinhin durations
+- Configurable Zazen and Kinhin duration
 - Multiple rounds with preparation and return times
 - Traditional acoustic signals (Han and Gong)
-- Custom sound support (mp3, m4a, wav, aac)
-- Bilingual (German / English)
+- Custom sound support
 - Works offline (PWA)
-- Installable on iOS and Android
+- Bilingual (DE / EN)
 
-## Development
+## Funktionen
 
-```bash
-# Install dependencies
-npm install
+- Konfigurierbare Zazen- und Kinhin-Dauer
+- Mehrere Runden mit Vorbereitungs- und Rückkehrzeit
+- Traditionelle akustische Signale (Han und Gong)
+- Eigene Sounds verwendbar
+- Offline nutzbar (PWA)
+- Zweisprachig (DE / EN)
 
-# Start development server
-npm run dev
+---
 
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-```
-
-## Deployment to GitHub Pages
-
-1. Create a new repository on GitHub named `zen-timer-pwa`
-
-2. Push this project:
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/schatzl/zen-timer-pwa.git
-git push -u origin main
-```
-
-3. Build the project:
-```bash
-npm run build
-```
-
-4. Deploy to GitHub Pages:
-```bash
-# Option A: Manual
-# Copy contents of dist/ to gh-pages branch
-
-# Option B: Using gh-pages package
-npm install -D gh-pages
-npx gh-pages -d dist
-```
-
-5. Enable GitHub Pages in repository settings:
-   - Go to Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: gh-pages / root
-
-The app will be available at: `https://schatzl.github.io/zen-timer-pwa/`
-
-## PWA Installation
+## Install as App
 
 ### iOS (Safari)
-1. Open the app URL in Safari
-2. Tap the Share button
-3. Select "Add to Home Screen"
+1. Open the app in Safari
+2. Tap Share (□↑) → "Add to Home Screen"
 
-### Android (Chrome)
-1. Open the app URL in Chrome
-2. Tap the menu (three dots)
-3. Select "Add to Home screen"
+### Android (Chrome / Brave)
+1. Open the app
+2. Tap menu (⋮) → "Add to Home screen" or "Install app"
 
-## License
+### Desktop (Chrome / Edge / Brave)
+1. Open the app
+2. Click the install icon (⊕) in the address bar, or
+3. Menu → "Install Zen Timer"
 
-BSD 2-Clause License – Markus Schatzl (code@schatzl.studio)
+### Firefox (Desktop)
+Firefox does not support PWA installation natively. Use the app in the browser or install the [PWA for Firefox](https://addons.mozilla.org/firefox/addon/pwas-for-firefox/) extension.
+
+---
+
+## Als App installieren
+
+### iOS (Safari)
+1. App in Safari öffnen
+2. Teilen (□↑) → "Zum Home-Bildschirm"
+
+### Android (Chrome / Brave)
+1. App öffnen
+2. Menü (⋮) → "Zum Startbildschirm hinzufügen" oder "App installieren"
+
+### Desktop (Chrome / Edge / Brave)
+1. App öffnen
+2. Installations-Icon (⊕) in der Adressleiste klicken, oder
+3. Menü → "Zen Timer installieren"
+
+### Firefox (Desktop)
+Firefox unterstützt PWA-Installation nicht nativ. Die App kann im Browser genutzt oder mit der [PWA for Firefox](https://addons.mozilla.org/firefox/addon/pwas-for-firefox/) Erweiterung installiert werden.
+
+---
+
+## License / Lizenz
+
+BSD 2-Clause – Markus Schatzl
