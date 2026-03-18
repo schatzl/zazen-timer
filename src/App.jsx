@@ -5,8 +5,8 @@ import { loadConfigs, saveConfigs, loadCustomSounds, saveCustomSounds, DEFAULTS,
 import { PlayIcon, Enso, InfoIcon } from './components';
 import { createStyles } from './styles';
 
-const APP_VERSION = '1.1.0';
-const BUILD_DATE = new Date().toISOString().slice(0, 7).replace('-', '.');
+const APP_VERSION = '1.0.0';
+const BUILD_DATE = '2026.03';
 const GITHUB_URL = 'https://github.com/schatzl/zazen-timer-pwa';
 
 const App = () => {
@@ -108,63 +108,17 @@ const App = () => {
     })));
   };
   
-  // Helper to play custom sounds via Web Audio API (iOS compatible)
-  const playCustomSound = useCallback(async (dataUrl) => {
-    try {
-      // Get or create AudioContext
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioContextClass();
-      
-      // Resume if suspended
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-      
-      // Convert base64 to ArrayBuffer
-      const base64 = dataUrl.split(',')[1];
-      const binaryString = atob(base64);
-      const len = binaryString.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      
-      // Decode and play
-      const audioBuffer = await ctx.decodeAudioData(bytes.buffer);
-      const source = ctx.createBufferSource();
-      source.buffer = audioBuffer;
-      source.connect(ctx.destination);
-      source.start(0);
-      
-      return { ctx, source };
-    } catch (err) {
-      console.warn('[Zazen] Custom sound playback failed:', err);
-      // Fallback to HTML Audio (might not work on iOS but worth trying)
-      const audio = new Audio(dataUrl);
-      audio.play().catch(() => {});
-      return { audio };
-    }
-  }, []);
-
   const playPreview = useCallback((type, customSound = null) => {
-    // Stop any currently playing preview
     if (customAudioRef.current) {
-      if (customAudioRef.current.source) {
-        try { customAudioRef.current.source.stop(); } catch {}
-      }
-      if (customAudioRef.current.ctx) {
-        try { customAudioRef.current.ctx.close(); } catch {}
-      }
-      if (customAudioRef.current.audio) {
-        customAudioRef.current.audio.pause();
-      }
+      customAudioRef.current.pause();
       customAudioRef.current = null;
     }
     
     if (customSound && customSound.dataUrl) {
-      playCustomSound(customSound.dataUrl).then(refs => {
-        customAudioRef.current = refs;
-      });
+      const audio = new Audio();
+      audio.src = customSound.dataUrl;
+      customAudioRef.current = audio;
+      audio.play();
     } else {
       if (soundRef.current) {
         soundRef.current.resume();
@@ -172,7 +126,7 @@ const App = () => {
         else soundRef.current.playGong();
       }
     }
-  }, [playCustomSound]);
+  }, []);
   
   const playSound = useCallback((type) => {
     if (!soundRef.current) return;
@@ -183,7 +137,9 @@ const App = () => {
       if (soundId) {
         const customSound = customSounds.find(s => s.id === soundId);
         if (customSound && customSound.dataUrl) {
-          playCustomSound(customSound.dataUrl);
+          const audio = new Audio();
+          audio.src = customSound.dataUrl;
+          audio.play();
           return;
         }
       }
@@ -192,7 +148,7 @@ const App = () => {
     soundRef.current.resume();
     if (type === 'han') soundRef.current.playHan();
     else soundRef.current.playGong();
-  }, [customSounds, playCustomSound]);
+  }, [customSounds]);
   
   const startSession = useCallback(() => {
     if (!selectedConfig) return;
