@@ -4,7 +4,17 @@ const SOUNDS_KEY = 'zazen-custom-sounds';
 export const loadConfigs = () => {
   try {
     const stored = localStorage.getItem(CONFIGS_KEY);
-    return stored ? JSON.parse(stored) : [];
+    if (stored) {
+      const configs = JSON.parse(stored);
+      if (configs.length > 0) return configs;
+    }
+    // Default config on first load
+    const defaultConfig = {
+      id: 1,
+      customName: '',
+      ...DEFAULTS
+    };
+    return [defaultConfig];
   } catch {
     return [];
   }
@@ -31,7 +41,7 @@ export const DEFAULTS = {
   rounds: 1,
   zazenMin: 25,
   kinhinMin: 0,
-  prepareSeconds: 20,
+  prepareSeconds: 15,
   returnSeconds: 30,
 };
 

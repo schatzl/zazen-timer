@@ -89,6 +89,12 @@ export const translations = {
     german: 'Deutsch',
     english: 'English',
     
+    // Installation
+    installation: 'INSTALLATION',
+    installApp: 'Als App installieren',
+    appInstalled: 'App ist installiert',
+    uninstallHint: 'Deinstallation über Browser- oder Geräte-Einstellungen',
+    
     // Accessibility
     accessibility: 'DARSTELLUNG',
     sizeNormal: 'Normal',
@@ -97,6 +103,7 @@ export const translations = {
     
     // Timer
     phaseLabels: {
+      starting: 'Start',
       prepare: 'Vorbereitung',
       zazen: 'Zazen',
       kinhin: 'Kinhin',
@@ -198,6 +205,12 @@ export const translations = {
     german: 'Deutsch',
     english: 'English',
     
+    // Installation
+    installation: 'INSTALLATION',
+    installApp: 'Install as app',
+    appInstalled: 'App is installed',
+    uninstallHint: 'Uninstall via browser or device settings',
+    
     // Accessibility
     accessibility: 'DISPLAY SIZE',
     sizeNormal: 'Normal',
@@ -206,6 +219,7 @@ export const translations = {
     
     // Timer
     phaseLabels: {
+      starting: 'Starting',
       prepare: 'Preparation',
       zazen: 'Zazen',
       kinhin: 'Kinhin',

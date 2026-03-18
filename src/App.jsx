@@ -27,12 +27,32 @@ const App = () => {
   const [timerState, setTimerState] = useState({ phase: 'idle', currentRound: 1, secondsRemaining: 0, totalRounds: 1 });
   const [isRunning, setIsRunning] = useState(false);
   
+  // PWA installation
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  
   const soundRef = useRef(null);
   const timerRef = useRef(null);
   const configRef = useRef(null);
   const customAudioRef = useRef(null);
   
   useEffect(() => { soundRef.current = createSoundSystem(); }, []);
+  
+  // Check if app is installed
+  useEffect(() => {
+    const checkInstalled = window.matchMedia('(display-mode: standalone)').matches 
+      || window.navigator.standalone === true;
+    setIsInstalled(checkInstalled);
+    
+    // Capture install prompt
+    const handler = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
   useEffect(() => { saveConfigs(configs); }, [configs]);
   useEffect(() => { saveCustomSounds(customSounds); }, [customSounds]);
   
@@ -44,6 +64,16 @@ const App = () => {
   const changeScale = (newScale) => {
     setTextScale(newScale);
     localStorage.setItem('zazen-text-scale', newScale.toString());
+  };
+  
+  const handleInstall = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const result = await installPrompt.userChoice;
+    if (result.outcome === 'accepted') {
+      setIsInstalled(true);
+    }
+    setInstallPrompt(null);
   };
   
   const selectedConfig = configs.find(c => c.id === selectedConfigId);
@@ -124,11 +154,11 @@ const App = () => {
     if (!selectedConfig) return;
     soundRef.current?.resume();
     configRef.current = selectedConfig;
-    playSound('han');
+    // 5 second delay before first Han
     setTimerState({ 
-      phase: 'prepare', 
+      phase: 'starting', 
       currentRound: 1, 
-      secondsRemaining: selectedConfig.prepareSeconds, 
+      secondsRemaining: 5, 
       totalRounds: selectedConfig.rounds 
     });
     setIsRunning(true);
@@ -157,6 +187,9 @@ const App = () => {
         if (newSec > 0) return { ...prev, secondsRemaining: newSec };
         
         switch (prev.phase) {
+          case 'starting':
+            playSound('han');
+            return { ...prev, phase: 'prepare', secondsRemaining: config.prepareSeconds };
           case 'prepare':
             playSound('gong');
             return { ...prev, phase: 'zazen', secondsRemaining: config.zazenMin * 60 };
@@ -261,15 +294,36 @@ const App = () => {
       </header>
       <div style={s.content}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-          <Enso size={80} opacity={0.15} />
+          <Enso size={Math.round(80 * textScale)} opacity={0.15} />
         </div>
-        <h2 style={{ fontSize: '24px', fontWeight: '300', textAlign: 'center', marginBottom: '40px' }}>
+        <h2 style={{ fontSize: `${Math.round(24 * textScale)}px`, fontWeight: '300', textAlign: 'center', marginBottom: '40px' }}>
           Zazen Timer
         </h2>
         
         <div style={s.infoSection}>
           <div style={s.infoTitle}>{t.aboutApp}</div>
           <p style={s.infoText}>{t.aboutText}</p>
+        </div>
+        
+        <div style={s.infoSection}>
+          <div style={s.infoTitle}>{t.installation}</div>
+          {isInstalled ? (
+            <>
+              <div style={{ ...s.infoText, marginBottom: '8px' }}>✓ {t.appInstalled}</div>
+              <div style={{ ...s.infoText, fontSize: `${Math.round(13 * textScale)}px`, opacity: 0.5 }}>{t.uninstallHint}</div>
+            </>
+          ) : installPrompt ? (
+            <button style={s.navItem} onClick={handleInstall}>
+              <span>{t.installApp}</span>
+              <span style={{ opacity: 0.3 }}>→</span>
+            </button>
+          ) : (
+            <div style={{ ...s.infoText, fontSize: `${Math.round(13 * textScale)}px`, opacity: 0.5 }}>
+              {lang === 'de' 
+                ? 'Nutze das Browser-Menü zum Installieren' 
+                : 'Use browser menu to install'}
+            </div>
+          )}
         </div>
         
         <div style={s.infoSection}>
