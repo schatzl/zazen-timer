@@ -70,3 +70,7 @@ Firefox unterstützt PWA-Installation nicht nativ. Die App kann im Browser genut
 ## License / Lizenz
 
 BSD 2-Clause – Markus Schatzl
+
+## Sound Credits
+
+Gong sound: "Sound Bowl Heart C2" by [cpt_asteroid](https://freesound.org/people/cpt_asteroid/) on freesound.org (CC0)
