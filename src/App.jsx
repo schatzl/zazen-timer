@@ -5,8 +5,7 @@ import { loadConfigs, saveConfigs, loadCustomSounds, saveCustomSounds, DEFAULTS,
 import { PlayIcon, Enso, InfoIcon } from './components';
 import { createStyles } from './styles';
 
-const APP_VERSION = '1.1.0';
-const BUILD_DATE = new Date().toISOString().slice(0, 7).replace('-', '.');
+const APP_VERSION = __APP_VERSION__;
 const GITHUB_URL = 'https://github.com/schatzl/zazen-timer-pwa';
 
 const App = () => {
@@ -302,6 +301,11 @@ const App = () => {
           </button>
         </header>
         <div style={s.content}>
+          {!isInstalled && (
+            <div style={s.installWarning}>
+              {t.installWarning}
+            </div>
+          )}
           <div style={s.section}>{t.configurations}</div>
           {configs.length === 0 ? (
             <div style={s.empty}>
@@ -483,8 +487,8 @@ const App = () => {
             <span style={s.infoValue}>code@schatzl.studio</span>
           </div>
           <div style={s.infoRow}>
-            <span style={s.infoLabel}>{t.build}</span>
-            <span style={s.infoValue}>{APP_VERSION} ({BUILD_DATE})</span>
+            <span style={s.infoLabel}>{t.version}</span>
+            <span style={s.infoValue}>{APP_VERSION}</span>
           </div>
           <div style={s.infoRow}>
             <span style={s.infoLabel}>{t.download}</span>

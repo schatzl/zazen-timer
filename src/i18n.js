@@ -83,7 +83,7 @@ export const translations = {
     author: 'Urheber',
     license: 'Lizenz',
     contact: 'Kontakt',
-    build: 'Build',
+    version: 'Version',
     download: 'Download',
     language: 'SPRACHE',
     german: 'Deutsch',
@@ -94,6 +94,7 @@ export const translations = {
     installApp: 'Als App installieren',
     appInstalled: 'App ist installiert',
     uninstallHint: 'Deinstallation über Browser- oder Geräte-Einstellungen',
+    installWarning: 'Für zuverlässige Signale bei Bildschirmsperre bitte App installieren → Info',
     
     // Accessibility
     accessibility: 'DARSTELLUNG',
@@ -199,7 +200,7 @@ export const translations = {
     author: 'Author',
     license: 'License',
     contact: 'Contact',
-    build: 'Build',
+    version: 'Version',
     download: 'Download',
     language: 'LANGUAGE',
     german: 'Deutsch',
@@ -210,6 +211,7 @@ export const translations = {
     installApp: 'Install as app',
     appInstalled: 'App is installed',
     uninstallHint: 'Uninstall via browser or device settings',
+    installWarning: 'For reliable signals during screen lock, please install app → Info',
     
     // Accessibility
     accessibility: 'DISPLAY SIZE',

@@ -67,6 +67,17 @@ export const createStyles = (scale = 1) => {
     },
     section: { fontSize: sz(BASE.textXs), letterSpacing: '0.08em', color: 'rgba(128,128,128,0.9)', marginBottom: sz(14), marginTop: sz(20) },
     
+    // Install warning
+    installWarning: { 
+      fontSize: sz(BASE.textSm), 
+      color: '#856404', 
+      backgroundColor: '#fff3cd', 
+      padding: `${sz(12)} ${sz(14)}`, 
+      borderRadius: '4px', 
+      marginBottom: sz(8),
+      lineHeight: 1.4
+    },
+    
     // Config list
     configItem: { width: '100%', padding: `${sz(20)} 0`, background: 'none', border: 'none', borderBottom: '1px solid rgba(128,128,128,0.15)', cursor: 'pointer', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: sz(6), color: 'inherit' },
     configName: { fontSize: sz(BASE.textLg), fontWeight: '400' },

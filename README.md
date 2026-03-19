@@ -29,6 +29,8 @@ Ein minimalistischer Timer für Zazen.
 
 ## Install as App
 
+**Important:** Installation is required for reliable timer signals during screen lock. Without installation, the timer may pause when the screen turns off.
+
 ### iOS (Safari)
 1. Open the app in Safari
 2. Tap Share (□↑) → "Add to Home Screen"
@@ -48,6 +50,8 @@ Firefox does not support PWA installation natively. Use the app in the browser o
 ---
 
 ## Als App installieren
+
+**Wichtig:** Installation notwendig für zuverlässige Signale bei Bildschirmsperre. Ohne Installation kann der Timer pausieren, wenn der Bildschirm sich ausschaltet.
 
 ### iOS (Safari)
 1. App in Safari öffnen
@@ -74,3 +78,9 @@ BSD 2-Clause – Markus Schatzl
 ## Sound Credits
 
 Gong sound: "Sound Bowl Heart C2" by [cpt_asteroid](https://freesound.org/people/cpt_asteroid/) on freesound.org (CC0)
+
+---
+
+## Version
+
+Current: **1.2.0**
