@@ -193,10 +193,15 @@ const App = () => {
     else soundRef.current.playGong();
   }, [customSounds, playCustomSound]);
   
-  const startSession = useCallback(() => {
+  const startSession = useCallback(async () => {
     if (!selectedConfig) return;
-    soundRef.current?.resume();
-    soundRef.current?.startSession(); // Start keep-awake audio
+    
+    // Unlock audio first (must complete before playing sounds)
+    if (soundRef.current) {
+      await soundRef.current.resume();
+      soundRef.current.startSession(); // Start keep-awake audio
+    }
+    
     configRef.current = selectedConfig;
     // 5 second delay before first Han
     setTimerState({ 
@@ -370,8 +375,8 @@ const App = () => {
           ) : (
             <div style={s.infoText}>
               {lang === 'de' 
-                ? 'Browser-Menü zum Installieren der Progressive Web App (PWA) nutzen' 
-                : 'Use browser menu to install the Progressive Web App (PWA)'}
+                ? 'Bitte Browser-Menü zum Installieren der Progressive Web App (PWA) nutzen' 
+                : 'Please use browser menu to install the Progressive Web App (PWA)'}
             </div>
           )}
         </div>

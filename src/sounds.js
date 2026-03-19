@@ -35,34 +35,40 @@ const initAudio = () => {
   keepAwakeAudio = new Audio(SILENT_AUDIO);
   keepAwakeAudio.loop = false;
   keepAwakeAudio.volume = 0.01; // Nearly silent
+  
+  console.log('[Zazen] Audio pools initialized, han:', hanPool.length, 'gong:', gongPool.length);
 };
 
 initAudio();
 
 // Unlock all audio elements on iOS - must be called from user gesture
 const unlockAudio = async () => {
-  if (isUnlocked) return true;
+  if (isUnlocked) {
+    console.log('[Zazen] Audio already unlocked');
+    return true;
+  }
+  
+  console.log('[Zazen] Unlocking audio...');
   
   try {
     const allAudio = [...hanPool, ...gongPool, keepAwakeAudio];
-    const unlockPromises = allAudio.map(audio => {
+    
+    for (const audio of allAudio) {
       audio.muted = true;
       audio.volume = 0;
-      const p = audio.play();
-      if (p) {
-        return p.then(() => {
-          audio.pause();
-          audio.currentTime = 0;
-          audio.muted = false;
-          audio.volume = audio === keepAwakeAudio ? 0.01 : 1;
-        }).catch(() => {});
+      try {
+        await audio.play();
+        audio.pause();
+        audio.currentTime = 0;
+        audio.muted = false;
+        audio.volume = audio === keepAwakeAudio ? 0.01 : 1;
+      } catch (e) {
+        console.warn('[Zazen] Single unlock failed:', e.message);
       }
-      return Promise.resolve();
-    });
+    }
     
-    await Promise.all(unlockPromises);
     isUnlocked = true;
-    console.log('[Zazen] Audio pool unlocked');
+    console.log('[Zazen] Audio pool unlocked successfully');
     return true;
   } catch (err) {
     console.warn('[Zazen] Audio unlock failed:', err);
@@ -101,8 +107,15 @@ const stopKeepAwake = () => {
 };
 
 // Play from pool - round-robin to avoid conflicts
-const playFromPool = (pool, indexRef) => {
-  if (!pool || pool.length === 0) return;
+const playFromPool = (pool, indexRef, name) => {
+  if (!pool || pool.length === 0) {
+    console.warn('[Zazen] Pool empty for', name);
+    return;
+  }
+  
+  if (!isUnlocked) {
+    console.warn('[Zazen] Audio not unlocked yet, attempting play anyway');
+  }
   
   // Find next available audio element
   const startIndex = indexRef.value;
@@ -124,11 +137,16 @@ const playFromPool = (pool, indexRef) => {
     indexRef.value = (startIndex + 1) % pool.length;
   }
   
+  console.log('[Zazen] Playing', name, 'readyState:', audio.readyState, 'duration:', audio.duration);
+  
   try {
     audio.currentTime = 0;
-    audio.play().catch(err => {
-      console.warn('[Zazen] Playback failed:', err);
-    });
+    const playPromise = audio.play();
+    if (playPromise) {
+      playPromise
+        .then(() => console.log('[Zazen]', name, 'playing'))
+        .catch(err => console.warn('[Zazen]', name, 'playback failed:', err.message));
+    }
   } catch (err) {
     console.warn('[Zazen] Sound error:', err);
   }
@@ -149,8 +167,8 @@ export const createSoundSystem = () => {
     startSession: () => startKeepAwake(),
     stopSession: () => stopKeepAwake(),
     
-    playHan: () => playFromPool(hanPool, hanIndexRef),
+    playHan: () => playFromPool(hanPool, hanIndexRef, 'han'),
     
-    playGong: () => playFromPool(gongPool, gongIndexRef),
+    playGong: () => playFromPool(gongPool, gongIndexRef, 'gong'),
   };
 };
