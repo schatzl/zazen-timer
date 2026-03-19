@@ -34,6 +34,7 @@ const App = () => {
   const timerRef = useRef(null);
   const configRef = useRef(null);
   const customAudioRef = useRef(null);
+  const wakeLockRef = useRef(null);
   
   useEffect(() => { soundRef.current = createSoundSystem(); }, []);
   
@@ -54,6 +55,23 @@ const App = () => {
   }, []);
   useEffect(() => { saveConfigs(configs); }, [configs]);
   useEffect(() => { saveCustomSounds(customSounds); }, [customSounds]);
+  
+  // Re-acquire wake lock when app becomes visible again
+  useEffect(() => {
+    const handleVisibilityChange = async () => {
+      if (document.visibilityState === 'visible' && isRunning && 'wakeLock' in navigator) {
+        try {
+          wakeLockRef.current = await navigator.wakeLock.request('screen');
+          console.log('[Zazen] Wake lock re-acquired');
+        } catch (err) {
+          console.warn('[Zazen] Wake lock re-acquire failed:', err);
+        }
+      }
+    };
+    
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [isRunning]);
   
   const changeLang = (newLang) => {
     setLang(newLang);
@@ -193,8 +211,23 @@ const App = () => {
     else soundRef.current.playGong();
   }, [customSounds, playCustomSound]);
   
-  const startSession = useCallback(() => {
+  const startSession = useCallback(async () => {
     if (!selectedConfig) return;
+    
+    // Request wake lock to prevent screen from turning off
+    if ('wakeLock' in navigator) {
+      try {
+        wakeLockRef.current = await navigator.wakeLock.request('screen');
+        console.log('[Zazen] Wake lock acquired');
+        
+        // Re-acquire wake lock if released (e.g., tab switch)
+        wakeLockRef.current.addEventListener('release', () => {
+          console.log('[Zazen] Wake lock released');
+        });
+      } catch (err) {
+        console.warn('[Zazen] Wake lock failed:', err);
+      }
+    }
     
     // Unlock audio (fire and forget - will be ready by first sound)
     if (soundRef.current) {
@@ -218,6 +251,14 @@ const App = () => {
     setIsRunning(false);
     soundRef.current?.stopSession(); // Stop keep-awake audio
     if (timerRef.current) clearInterval(timerRef.current);
+    
+    // Release wake lock
+    if (wakeLockRef.current) {
+      wakeLockRef.current.release().catch(() => {});
+      wakeLockRef.current = null;
+      console.log('[Zazen] Wake lock released');
+    }
+    
     setTimerState({ phase: 'idle', currentRound: 1, secondsRemaining: 0, totalRounds: 1 });
     goHome();
   }, []);
