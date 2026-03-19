@@ -1,6 +1,6 @@
 {
   "name": "zazen-timer",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "A simple timer for Zazen meditation with support for multiple rounds and Kinhin",
   "author": "Markus Schatzl <code@schatzl.studio>",
   "license": "BSD-2-Clause",
