@@ -42,38 +42,38 @@ const initAudio = () => {
 initAudio();
 
 // Unlock all audio elements on iOS - must be called from user gesture
-const unlockAudio = async () => {
+const unlockAudio = () => {
   if (isUnlocked) {
     console.log('[Zazen] Audio already unlocked');
-    return true;
+    return;
   }
   
   console.log('[Zazen] Unlocking audio...');
   
-  try {
-    const allAudio = [...hanPool, ...gongPool, keepAwakeAudio];
-    
-    for (const audio of allAudio) {
-      audio.muted = true;
-      audio.volume = 0;
-      try {
-        await audio.play();
+  const allAudio = [...hanPool, ...gongPool, keepAwakeAudio];
+  let unlockCount = 0;
+  
+  allAudio.forEach(audio => {
+    audio.muted = true;
+    audio.volume = 0;
+    const p = audio.play();
+    if (p) {
+      p.then(() => {
         audio.pause();
         audio.currentTime = 0;
         audio.muted = false;
         audio.volume = audio === keepAwakeAudio ? 0.01 : 1;
-      } catch (e) {
+        unlockCount++;
+        if (unlockCount === allAudio.length) {
+          isUnlocked = true;
+          console.log('[Zazen] Audio pool unlocked successfully');
+        }
+      }).catch(e => {
         console.warn('[Zazen] Single unlock failed:', e.message);
-      }
+        unlockCount++;
+      });
     }
-    
-    isUnlocked = true;
-    console.log('[Zazen] Audio pool unlocked successfully');
-    return true;
-  } catch (err) {
-    console.warn('[Zazen] Audio unlock failed:', err);
-    return false;
-  }
+  });
 };
 
 // Start silent audio loop to prevent iOS from sleeping

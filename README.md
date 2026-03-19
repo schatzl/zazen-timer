@@ -83,4 +83,4 @@ Gong sound: "Sound Bowl Heart C2" by [cpt_asteroid](https://freesound.org/people
 
 ## Version
 
-Current: **1.3.1**
+Current: **1.3.2**

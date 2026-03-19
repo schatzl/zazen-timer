@@ -193,17 +193,17 @@ const App = () => {
     else soundRef.current.playGong();
   }, [customSounds, playCustomSound]);
   
-  const startSession = useCallback(async () => {
+  const startSession = useCallback(() => {
     if (!selectedConfig) return;
     
-    // Unlock audio first (must complete before playing sounds)
+    // Unlock audio (fire and forget - will be ready by first sound)
     if (soundRef.current) {
-      await soundRef.current.resume();
+      soundRef.current.resume();
       soundRef.current.startSession(); // Start keep-awake audio
     }
     
     configRef.current = selectedConfig;
-    // 5 second delay before first Han
+    // 5 second delay before first Han - enough time for unlock
     setTimerState({ 
       phase: 'starting', 
       currentRound: 1, 
@@ -212,7 +212,7 @@ const App = () => {
     });
     setIsRunning(true);
     navigate('timer');
-  }, [selectedConfig, playSound]);
+  }, [selectedConfig]);
   
   const stopSession = useCallback(() => {
     setIsRunning(false);
