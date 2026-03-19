@@ -94,7 +94,7 @@ export const translations = {
     installApp: 'Als App installieren',
     appInstalled: 'App ist installiert',
     uninstallHint: 'Deinstallation über Browser- oder Geräte-Einstellungen',
-    installWarning: 'Für zuverlässige Signale bei Bildschirmsperre bitte App installieren → Info',
+    installWarning: 'Bildschirmsperren verhindern eine zuverlässige Timer-Funktion. Für den vollen Nutzungsumfang bitte App installieren → Info',
     
     // Accessibility
     accessibility: 'DARSTELLUNG',
@@ -211,7 +211,7 @@ export const translations = {
     installApp: 'Install as app',
     appInstalled: 'App is installed',
     uninstallHint: 'Uninstall via browser or device settings',
-    installWarning: 'For reliable signals during screen lock, please install app → Info',
+    installWarning: 'Screen lock prevents reliable timer function. For full functionality, please install app → Info',
     
     // Accessibility
     accessibility: 'DISPLAY SIZE',

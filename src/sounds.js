@@ -1,14 +1,18 @@
 // Sound system with iOS Safari compatibility
 // Uses audio pool for reliable overlapping playback
+// Includes silent audio loop to prevent sleep during sessions
 
 import { HAN_SOUND_BASE64, GONG_SOUND_BASE64 } from './soundData';
 
 const POOL_SIZE = 3; // Multiple instances per sound type
 let hanPool = [];
 let gongPool = [];
-let hanIndex = 0;
-let gongIndex = 0;
 let isUnlocked = false;
+let keepAwakeAudio = null;
+let keepAwakeInterval = null;
+
+// Minimal silent audio (100ms of silence as WAV)
+const SILENT_AUDIO = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 
 // Create audio pool
 const createPool = (base64, size) => {
@@ -26,6 +30,11 @@ const createPool = (base64, size) => {
 const initAudio = () => {
   hanPool = createPool(HAN_SOUND_BASE64, POOL_SIZE);
   gongPool = createPool(GONG_SOUND_BASE64, POOL_SIZE);
+  
+  // Create keep-awake audio element
+  keepAwakeAudio = new Audio(SILENT_AUDIO);
+  keepAwakeAudio.loop = false;
+  keepAwakeAudio.volume = 0.01; // Nearly silent
 };
 
 initAudio();
@@ -35,7 +44,7 @@ const unlockAudio = async () => {
   if (isUnlocked) return true;
   
   try {
-    const allAudio = [...hanPool, ...gongPool];
+    const allAudio = [...hanPool, ...gongPool, keepAwakeAudio];
     const unlockPromises = allAudio.map(audio => {
       audio.muted = true;
       audio.volume = 0;
@@ -45,7 +54,7 @@ const unlockAudio = async () => {
           audio.pause();
           audio.currentTime = 0;
           audio.muted = false;
-          audio.volume = 1;
+          audio.volume = audio === keepAwakeAudio ? 0.01 : 1;
         }).catch(() => {});
       }
       return Promise.resolve();
@@ -58,6 +67,36 @@ const unlockAudio = async () => {
   } catch (err) {
     console.warn('[Zazen] Audio unlock failed:', err);
     return false;
+  }
+};
+
+// Start silent audio loop to prevent iOS from sleeping
+const startKeepAwake = () => {
+  if (keepAwakeInterval) return;
+  
+  console.log('[Zazen] Starting keep-awake audio');
+  
+  // Play silent audio every 5 seconds to keep audio session active
+  const playKeepAwake = () => {
+    if (keepAwakeAudio) {
+      keepAwakeAudio.currentTime = 0;
+      keepAwakeAudio.play().catch(() => {});
+    }
+  };
+  
+  playKeepAwake();
+  keepAwakeInterval = setInterval(playKeepAwake, 5000);
+};
+
+// Stop silent audio loop
+const stopKeepAwake = () => {
+  if (keepAwakeInterval) {
+    clearInterval(keepAwakeInterval);
+    keepAwakeInterval = null;
+    console.log('[Zazen] Stopped keep-awake audio');
+  }
+  if (keepAwakeAudio) {
+    keepAwakeAudio.pause();
   }
 };
 
@@ -105,6 +144,10 @@ export const createSoundSystem = () => {
     resume: () => unlockAudio(),
     
     isReady: () => isUnlocked,
+    
+    // Start/stop keep-awake for session
+    startSession: () => startKeepAwake(),
+    stopSession: () => stopKeepAwake(),
     
     playHan: () => playFromPool(hanPool, hanIndexRef),
     

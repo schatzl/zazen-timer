@@ -196,6 +196,7 @@ const App = () => {
   const startSession = useCallback(() => {
     if (!selectedConfig) return;
     soundRef.current?.resume();
+    soundRef.current?.startSession(); // Start keep-awake audio
     configRef.current = selectedConfig;
     // 5 second delay before first Han
     setTimerState({ 
@@ -210,6 +211,7 @@ const App = () => {
   
   const stopSession = useCallback(() => {
     setIsRunning(false);
+    soundRef.current?.stopSession(); // Stop keep-awake audio
     if (timerRef.current) clearInterval(timerRef.current);
     setTimerState({ phase: 'idle', currentRound: 1, secondsRemaining: 0, totalRounds: 1 });
     goHome();
@@ -368,8 +370,8 @@ const App = () => {
           ) : (
             <div style={s.infoText}>
               {lang === 'de' 
-                ? 'Nutze das Browser-Menü zum Installieren' 
-                : 'Use browser menu to install'}
+                ? 'Browser-Menü zum Installieren der Progressive Web App (PWA) nutzen' 
+                : 'Use browser menu to install the Progressive Web App (PWA)'}
             </div>
           )}
         </div>
