@@ -331,7 +331,7 @@ const App = () => {
 
   // Wrapper for black sidebars on desktop
   const AppWrapper = ({ children, dark = false }) => (
-    <div style={{ ...s.appWrapper, backgroundColor: dark ? '#000' : '#000' }}>
+    <div style={dark ? s.appWrapperDark : s.appWrapper}>
       {children}
     </div>
   );
@@ -979,7 +979,7 @@ const App = () => {
     
     if (timerState.phase === 'complete') {
       return (
-        <AppWrapper>
+        <AppWrapper dark>
           <div style={{ ...s.app, ...s.appDark }}>
             <div style={s.complete}>
               <Enso size={120} opacity={0.3} color="#ffffff" />
@@ -999,7 +999,7 @@ const App = () => {
     }
     
     return (
-      <AppWrapper>
+      <AppWrapper dark>
         <div style={{ ...s.app, ...s.appDark }}>
           <div style={s.timerPhase}>
             <span style={s.phaseLabel}>{t.phaseLabels[timerState.phase]}</span>

@@ -32,6 +32,14 @@ export const createStyles = (scale = 1) => {
       justifyContent: 'center',
       overflow: 'auto',
     },
+    // Dark wrapper for timer mode - matches Enso color (white 8% on black = #141414)
+    appWrapperDark: {
+      minHeight: '100dvh',
+      backgroundColor: '#141414',
+      display: 'flex',
+      justifyContent: 'center',
+      overflow: 'auto',
+    },
     app: { 
       width: '100%', 
       maxWidth: '430px', 
