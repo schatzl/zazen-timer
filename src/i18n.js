@@ -94,7 +94,7 @@ export const translations = {
     installApp: 'Als App installieren',
     appInstalled: 'App ist installiert',
     uninstallHint: 'Deinstallation über Browser- oder Geräte-Einstellungen',
-    installWarning: 'Bildschirmsperren verhindern eine zuverlässige Timer-Funktion. Für den vollen Nutzungsumfang bitte App installieren → Info',
+    installWarning: 'Der Timer kann systemabhängig durch den Ruhemodus beeinträchtigt werden. Für vollständige Funktionalität bitte App installieren → Info',
     
     // Accessibility
     accessibility: 'DARSTELLUNG',
@@ -211,7 +211,7 @@ export const translations = {
     installApp: 'Install as app',
     appInstalled: 'App is installed',
     uninstallHint: 'Uninstall via browser or device settings',
-    installWarning: 'Screen lock prevents reliable timer function. For full functionality, please install app → Info',
+    installWarning: 'The timer may be affected by device sleep mode. For full functionality, please install the app → Info',
     
     // Accessibility
     accessibility: 'DISPLAY SIZE',
