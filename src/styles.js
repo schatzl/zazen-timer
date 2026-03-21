@@ -24,16 +24,8 @@ export const createStyles = (scale = 1) => {
   const sz = (val) => `${Math.round(val * scale)}px`;
   
   return {
-    // Outer wrapper for black sidebars on desktop
+    // Outer wrapper for sidebars on desktop
     appWrapper: {
-      minHeight: '100dvh',
-      backgroundColor: '#000',
-      display: 'flex',
-      justifyContent: 'center',
-      overflow: 'auto',
-    },
-    // Dark wrapper for timer mode - matches Enso color (white 8% on black = #141414)
-    appWrapperDark: {
       minHeight: '100dvh',
       backgroundColor: '#141414',
       display: 'flex',

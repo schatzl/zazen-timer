@@ -77,10 +77,11 @@ BSD 2-Clause – Markus Schatzl
 
 ## Sound Credits
 
-Gong sound: "Sound Bowl Heart C2" by [cpt_asteroid](https://freesound.org/people/cpt_asteroid/) on freesound.org (CC0)
+- Han: "Mokugyo" by [jonopodmore](https://freesound.org/s/607215/) — CC0
+- Gong: "Sound Bowl Heart C#2" by [Cpt_Asteroid](https://freesound.org/s/138675/) — CC BY-NC 4.0
 
 ---
 
 ## Version
 
-Current: **1.4.1**
+Current: **1.5.0**

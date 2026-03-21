@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { translations, getDefaultLanguage, setLanguage as saveLanguage } from './i18n';
-import { createSoundSystem } from './sounds';
-import { loadConfigs, saveConfigs, loadCustomSounds, saveCustomSounds, DEFAULTS, generateConfigName } from './storage';
+import { createSoundSystem, customSoundAPI } from './sounds';
+import { loadConfigs, saveConfigs, DEFAULTS, generateConfigName } from './storage';
 import { PlayIcon, Enso, InfoIcon } from './components';
 import { createStyles } from './styles';
 
@@ -22,7 +22,7 @@ const App = () => {
   const [configs, setConfigs] = useState(() => loadConfigs());
   const [selectedConfigId, setSelectedConfigId] = useState(null);
   const [editingConfig, setEditingConfig] = useState(null);
-  const [customSounds, setCustomSounds] = useState(() => loadCustomSounds());
+  const [customSounds, setCustomSounds] = useState([]);
   const [timerState, setTimerState] = useState({ phase: 'idle', currentRound: 1, secondsRemaining: 0, totalRounds: 1 });
   const [isRunning, setIsRunning] = useState(false);
   
@@ -33,10 +33,15 @@ const App = () => {
   const soundRef = useRef(null);
   const timerRef = useRef(null);
   const configRef = useRef(null);
-  const customAudioRef = useRef(null);
   const wakeLockRef = useRef(null);
   
-  useEffect(() => { soundRef.current = createSoundSystem(); }, []);
+  // Initialize sound system and load custom sounds
+  useEffect(() => {
+    soundRef.current = createSoundSystem();
+    customSoundAPI.loadAll()
+      .then(sounds => setCustomSounds(sounds))
+      .catch(err => console.warn('[Zazen] Failed to load custom sounds:', err));
+  }, []);
   
   // Check if app is installed
   useEffect(() => {
@@ -54,7 +59,6 @@ const App = () => {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
   useEffect(() => { saveConfigs(configs); }, [configs]);
-  useEffect(() => { saveCustomSounds(customSounds); }, [customSounds]);
   
   // Re-acquire wake lock when app becomes visible again
   useEffect(() => {
@@ -116,80 +120,31 @@ const App = () => {
     goHome(); 
   };
   
-  const deleteSound = (id) => {
-    setCustomSounds(prev => prev.filter(s => s.id !== id));
-    setConfigs(prev => prev.map(c => ({
-      ...c,
-      hanSoundId: c.hanSoundId === id ? null : c.hanSoundId,
-      gongSoundId: c.gongSoundId === id ? null : c.gongSoundId,
-    })));
+  const deleteSound = async (id) => {
+    try {
+      await customSoundAPI.delete(id);
+      setCustomSounds(prev => prev.filter(s => s.id !== id));
+      setConfigs(prev => prev.map(c => ({
+        ...c,
+        hanSoundId: c.hanSoundId === id ? null : c.hanSoundId,
+        gongSoundId: c.gongSoundId === id ? null : c.gongSoundId,
+      })));
+    } catch (err) {
+      console.error('[Zazen] Failed to delete sound:', err);
+    }
   };
   
-  // Helper to play custom sounds via Web Audio API (iOS compatible)
-  const playCustomSound = useCallback(async (dataUrl) => {
-    try {
-      // Get or create AudioContext
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioContextClass();
-      
-      // Resume if suspended
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-      
-      // Convert base64 to ArrayBuffer
-      const base64 = dataUrl.split(',')[1];
-      const binaryString = atob(base64);
-      const len = binaryString.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      
-      // Decode and play
-      const audioBuffer = await ctx.decodeAudioData(bytes.buffer);
-      const source = ctx.createBufferSource();
-      source.buffer = audioBuffer;
-      source.connect(ctx.destination);
-      source.start(0);
-      
-      return { ctx, source };
-    } catch (err) {
-      console.warn('[Zazen] Custom sound playback failed:', err);
-      // Fallback to HTML Audio (might not work on iOS but worth trying)
-      const audio = new Audio(dataUrl);
-      audio.play().catch(() => {});
-      return { audio };
+  const playPreview = useCallback((type, customSoundId = null) => {
+    if (!soundRef.current) return;
+    soundRef.current.resume();
+    
+    if (customSoundId) {
+      soundRef.current.playCustom(customSoundId);
+    } else {
+      if (type === 'han') soundRef.current.playHan();
+      else soundRef.current.playGong();
     }
   }, []);
-
-  const playPreview = useCallback((type, customSound = null) => {
-    // Stop any currently playing preview
-    if (customAudioRef.current) {
-      if (customAudioRef.current.source) {
-        try { customAudioRef.current.source.stop(); } catch {}
-      }
-      if (customAudioRef.current.ctx) {
-        try { customAudioRef.current.ctx.close(); } catch {}
-      }
-      if (customAudioRef.current.audio) {
-        customAudioRef.current.audio.pause();
-      }
-      customAudioRef.current = null;
-    }
-    
-    if (customSound && customSound.dataUrl) {
-      playCustomSound(customSound.dataUrl).then(refs => {
-        customAudioRef.current = refs;
-      });
-    } else {
-      if (soundRef.current) {
-        soundRef.current.resume();
-        if (type === 'han') soundRef.current.playHan();
-        else soundRef.current.playGong();
-      }
-    }
-  }, [playCustomSound]);
   
   const playSound = useCallback((type) => {
     if (!soundRef.current) return;
@@ -197,19 +152,16 @@ const App = () => {
     
     if (config) {
       const soundId = config[`${type}SoundId`];
-      if (soundId) {
-        const customSound = customSounds.find(s => s.id === soundId);
-        if (customSound && customSound.dataUrl) {
-          playCustomSound(customSound.dataUrl);
-          return;
-        }
+      if (soundId && soundRef.current.hasCustomSound(soundId)) {
+        soundRef.current.playCustom(soundId);
+        return;
       }
     }
     
     soundRef.current.resume();
     if (type === 'han') soundRef.current.playHan();
     else soundRef.current.playGong();
-  }, [customSounds, playCustomSound]);
+  }, []);
   
   const startSession = useCallback(async () => {
     if (!selectedConfig) return;
@@ -329,9 +281,9 @@ const App = () => {
   // VIEWS
   // =========================================================================
 
-  // Wrapper for black sidebars on desktop
-  const AppWrapper = ({ children, dark = false }) => (
-    <div style={dark ? s.appWrapperDark : s.appWrapper}>
+  // Wrapper for sidebars on desktop
+  const AppWrapper = ({ children }) => (
+    <div style={s.appWrapper}>
       {children}
     </div>
   );
@@ -553,27 +505,32 @@ const App = () => {
   const SoundsView = () => {
     const fileRef = useRef(null);
     const [addType, setAddType] = useState(null);
+    const [isAdding, setIsAdding] = useState(false);
     
-    const handleFile = (e) => {
+    const handleFile = async (e) => {
       const f = e.target.files?.[0]; 
       if (!f) return;
       if (!/\.(mp3|m4a|wav|aac)$/i.test(f.name)) { 
         alert(t.invalidFormat); 
         return; 
       }
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const newSound = { 
-          id: Date.now(), 
-          name: f.name.replace(/\.[^/.]+$/, ''), 
-          type: addType, 
-          dataUrl: ev.target.result 
-        };
+      if (f.size > customSoundAPI.MAX_FILE_SIZE) {
+        alert(t.fileTooLarge);
+        return;
+      }
+      
+      setIsAdding(true);
+      try {
+        const newSound = await customSoundAPI.addSound(f, addType);
         setCustomSounds(p => [...p, newSound]);
+      } catch (err) {
+        console.error('[Zazen] Failed to add sound:', err);
+        alert(t.soundAddError);
+      } finally {
+        setIsAdding(false);
         setAddType(null);
-      };
-      r.readAsDataURL(f);
-      e.target.value = '';
+        e.target.value = '';
+      }
     };
     
     const hanSounds = customSounds.filter(x => x.type === 'han');
@@ -598,7 +555,7 @@ const App = () => {
           {hanSounds.map(snd => (
             <div key={snd.id} style={s.soundItem}>
               <span style={s.soundItemName}>{snd.name}</span>
-              <button style={s.soundPlayBtn} onClick={() => playPreview('han', snd)}>
+              <button style={s.soundPlayBtn} onClick={() => playPreview('han', snd.id)}>
                 <PlayIcon />
               </button>
               <button style={s.soundDeleteBtn} onClick={() => deleteSound(snd.id)}>
@@ -609,9 +566,10 @@ const App = () => {
           <button 
             style={s.addSoundBtn} 
             onClick={() => { setAddType('han'); setTimeout(() => fileRef.current?.click(), 10); }}
+            disabled={isAdding}
           >
             <span style={{ fontSize: '18px' }}>+</span>
-            <span>{t.addHanSound}</span>
+            <span>{isAdding ? '...' : t.addHanSound}</span>
           </button>
           
           <div style={{ ...s.section, marginTop: '32px' }}>{t.gongSection}</div>
@@ -624,7 +582,7 @@ const App = () => {
           {gongSounds.map(snd => (
             <div key={snd.id} style={s.soundItem}>
               <span style={s.soundItemName}>{snd.name}</span>
-              <button style={s.soundPlayBtn} onClick={() => playPreview('gong', snd)}>
+              <button style={s.soundPlayBtn} onClick={() => playPreview('gong', snd.id)}>
                 <PlayIcon />
               </button>
               <button style={s.soundDeleteBtn} onClick={() => deleteSound(snd.id)}>
@@ -953,7 +911,7 @@ const App = () => {
               <span style={s.soundOptName}>{snd.name}</span>
               <button 
                 style={s.soundPlayBtn} 
-                onClick={e => { e.stopPropagation(); playPreview(soundType, snd); }}
+                onClick={e => { e.stopPropagation(); playPreview(soundType, snd.id); }}
               >
                 <PlayIcon />
               </button>
@@ -979,7 +937,7 @@ const App = () => {
     
     if (timerState.phase === 'complete') {
       return (
-        <AppWrapper dark>
+        <AppWrapper>
           <div style={{ ...s.app, ...s.appDark }}>
             <div style={s.complete}>
               <Enso size={120} opacity={0.3} color="#ffffff" />
@@ -999,7 +957,7 @@ const App = () => {
     }
     
     return (
-      <AppWrapper dark>
+      <AppWrapper>
         <div style={{ ...s.app, ...s.appDark }}>
           <div style={s.timerPhase}>
             <span style={s.phaseLabel}>{t.phaseLabels[timerState.phase]}</span>

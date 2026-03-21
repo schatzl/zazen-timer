@@ -65,6 +65,8 @@ export const translations = {
     availableSounds: 'VERFÜGBARE SOUNDS',
     noCustomSounds: 'Keine eigenen {type}-Sounds vorhanden. Füge Sounds unter Info → Sounds verwalten hinzu.',
     invalidFormat: 'Bitte mp3, m4a, wav oder aac wählen.',
+    fileTooLarge: 'Datei zu groß. Maximal 10 MB.',
+    soundAddError: 'Sound konnte nicht hinzugefügt werden.',
     
     // Info
     aboutApp: 'ÜBER DIESE APP',
@@ -182,6 +184,8 @@ export const translations = {
     availableSounds: 'AVAILABLE SOUNDS',
     noCustomSounds: 'No custom {type} sounds. Add sounds via Info → Manage sounds.',
     invalidFormat: 'Please select mp3, m4a, wav or aac.',
+    fileTooLarge: 'File too large. Maximum 10 MB.',
+    soundAddError: 'Could not add sound.',
     
     // Info
     aboutApp: 'ABOUT THIS APP',

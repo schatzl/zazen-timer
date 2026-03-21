@@ -1,5 +1,4 @@
 const CONFIGS_KEY = 'zazen-configs';
-const SOUNDS_KEY = 'zazen-custom-sounds';
 
 export const loadConfigs = () => {
   try {
@@ -22,19 +21,6 @@ export const loadConfigs = () => {
 
 export const saveConfigs = (configs) => {
   localStorage.setItem(CONFIGS_KEY, JSON.stringify(configs));
-};
-
-export const loadCustomSounds = () => {
-  try {
-    const stored = localStorage.getItem(SOUNDS_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-};
-
-export const saveCustomSounds = (sounds) => {
-  localStorage.setItem(SOUNDS_KEY, JSON.stringify(sounds));
 };
 
 export const DEFAULTS = {
